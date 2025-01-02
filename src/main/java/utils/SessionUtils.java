@@ -16,7 +16,7 @@ public class SessionUtils {
         ConexaoInterface conexao;
         conexao = (ConexaoInterface) session.getAttribute("conexao");
         if (conexao == null) {
-            conexao = new Conexao("localhost", 1527, "SW_STORE", "adm", "adm");
+            conexao = new Conexao(System.getenv("DB_HOST"), Integer.parseInt(System.getenv("DB_PORT")), System.getenv("DB_NAME"), System.getenv("DB_USER"), System.getenv("DB_PASSWORD"));
             session.setAttribute("conexaoSessao", conexao);
         }
         return conexao;

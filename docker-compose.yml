@@ -1,0 +1,16 @@
+version: '3'
+services:
+  web:
+    build: .
+    ports:
+      - "8080:8080"
+      - "1527:1527"
+    environment:
+      DB_HOST: localhost
+      DB_PORT: 1527
+      DB_NAME: SW_STORE
+      DB_USER: adm
+      DB_PASSWORD: adm
+
+volumes:
+  db_data:
