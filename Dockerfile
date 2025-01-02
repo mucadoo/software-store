@@ -44,11 +44,15 @@ RUN mv /app/target/untitled.war ${CATALINA_HOME}/webapps/
 # Copy the initial SQL script
 COPY init.sql /app/init.sql
 
+# Copy the startup script and make it executable
+COPY startup.sh /app/startup.sh
+RUN chmod +x /app/startup.sh
+
 # Expose Tomcat and Derby ports
 EXPOSE 8080 1527
 
 # Healthcheck for Derby
 HEALTHCHECK CMD nc -z localhost 1527 || exit 1
 
-# Start Derby and Tomcat
-CMD ["sh", "-c", "startNetworkServer -h 0.0.0.0 & sleep 5 & /usr/local/tomcat/bin/catalina.sh run"]
+# Start the startup script
+CMD ["/app/startup.sh"]

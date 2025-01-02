@@ -24,7 +24,7 @@ public class Conexao implements ConexaoInterface {
     }
 
     @Override
-    public Connection getConnection()  {
+    public Connection getConnection() {
         if (connection == null) {
             String url = "jdbc:derby://" + host + ":" + porta + "/" + nomeBase;
             try {
