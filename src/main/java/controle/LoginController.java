@@ -2,7 +2,6 @@ package controle;
 
 import entidades.Usuario;
 import persistencia.ConexaoInterface;
-
 import persistencia.UsuarioDaoInterface;
 import utils.SessionUtils;
 import javax.servlet.http.HttpServletRequest;
@@ -46,5 +45,4 @@ public class LoginController implements ControllerInterface {
     public ReturnType getReturnType() {
         return ReturnType.FORWARD;
     }
-
 }
