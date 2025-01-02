@@ -39,7 +39,7 @@ RUN apk add --no-cache maven && \
     rm -rf /var/cache/apk/*
 
 # Copy the WAR file to Tomcat's webapps directory
-RUN mv /app/target/untitled.war ${CATALINA_HOME}/webapps/
+RUN mv /app/target/software-store.war ${CATALINA_HOME}/webapps/
 
 # Copy the initial SQL script
 COPY init.sql /app/init.sql
