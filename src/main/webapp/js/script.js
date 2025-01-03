@@ -20,7 +20,7 @@ $.ajaxSetup({
         var msg = $(html).find("b:contains('message')").parent().text().slice(("message").length);
         var desc = $(html).find("b:contains('description')").parent().text().slice(("description").length);
         var exception = $(html).find("b:contains('exception')").parent().next().html();
-        alert("Error\nMessage: " + msg + "\nDesciption: " + desc + "\nException: " + exception);
+        alert("Error\nMessage: " + msg + "\nDescription: " + desc + "\nException: " + exception);
     }
 });
 
@@ -28,16 +28,16 @@ $('#addBackBtn').click(function () {
     if ($('#product-form').size()) {
         $('#product-form').trigger("reset");
         $('#action').val("addProduct");
-        $('#boxText').text("Adicionar Produto");
+        $('#boxText').text("Add Product");
     } else if ($('#client-form').size()) {
         $('#client-form').trigger("reset");
         $('#action').val("addClient");
-        $('#boxText').text("Adicionar Cliente");
+        $('#boxText').text("Add Client");
     } else {
         $('#order-form').trigger("reset");
         $("#order-form select").trigger("liszt:updated");
         $('#action').val("addOrder");
-        $('#boxText').text("Adicionar Pedido");
+        $('#boxText').text("Add Order");
         $(".chzn-choices li").remove();
     }
     $('#addBackBtn').hide();
@@ -45,9 +45,9 @@ $('#addBackBtn').click(function () {
 });
 
 jQuery.extend(jQuery.validator.messages, {
-    required: "Este campo é obrigatório.",
+    required: "This field is required.",
     remote: "Please fix this field.",
-    email: "Por favor insira um endereço de e-mail válido.",
+    email: "Please enter a valid email address.",
     url: "Please enter a valid URL.",
     date: "Please enter a valid date.",
     dateISO: "Please enter a valid date (ISO).",
@@ -79,14 +79,14 @@ $("#login-form").validate({
             if (msg.trim() == "true") {
                 location.reload();
             } else {
-                alert("Nome de usuário ou senha incorretos!");
+                alert("Incorrect username or password!");
             }
         });
     }
 });
 
 /* =============================================================================
- Produto
+ Product
  ========================================================================== */
 
 $("#product-form").validate({
@@ -96,7 +96,7 @@ $("#product-form").validate({
             url: "FrontControllerServlet",
             data: $("#product-form").serialize()
         }).done(function (msg) {
-            alert("Produto salvo com sucesso!");
+            alert("Product saved successfully!");
             location.reload();
         });
     }
@@ -107,29 +107,29 @@ $(".editProduct").click(function () {
     $.ajax({
         method: "POST",
         url: "FrontControllerServlet",
-        data: {action: "buscaProduto", id: id}
+        data: { action: "searchProduct", id: id }
     }).done(function (msg) {
-        var produto = JSON.parse(msg);
-        $('#idProduto').val(id);
-        $('#textNome').val(produto.nome);
-        $('#textDesc').val(produto.desc);
-        $('#textPreco').val(produto.preco.replace(".", ","));
-        $('#textEstoque').val(produto.estoque.qtde);
-        $('#boxText').text("Editar Produto");
+        var product = JSON.parse(msg);
+        $('#productId').val(id);
+        $('#textName').val(product.name);
+        $('#textDescription').val(product.description);
+        $('#textPrice').val(product.price.replace(".", ","));
+        $('#textStock').val(product.stock.quantity);
+        $('#boxText').text("Edit Product");
         $('#addBackBtn').show();
         $('#action').val("editProduct");
     });
 });
 
-$(".delProduct").click(function () {
-    if (confirm("Tem certeza que deseja excluir este produto?")) {
+$(".deleteProduct").click(function () {
+    if (confirm("Are you sure you want to delete this product?")) {
         var id = $(this).parent().parent().attr("id");
         $.ajax({
             method: "POST",
             url: "FrontControllerServlet",
-            data: {action: "delProduct", id: id}
+            data: { action: "deleteProduct", id: id }
         }).done(function (msg) {
-            alert('Produto deletado com sucesso!');
+            alert('Product deleted successfully!');
             location.reload();
         });
     }
@@ -146,7 +146,7 @@ $("#client-form").validate({
             url: "FrontControllerServlet",
             data: $("#client-form").serialize()
         }).done(function (msg) {
-            alert("Cliente salvo com sucesso!");
+            alert("Client saved successfully!");
             location.reload();
         });
     }
@@ -157,91 +157,91 @@ $(".editClient").click(function () {
     $.ajax({
         method: "POST",
         url: "FrontControllerServlet",
-        data: {action: "buscaCliente", id: id}
+        data: { action: "searchClient", id: id }
     }).done(function (msg) {
-        var cliente = JSON.parse(msg);
-        $('#idCliente').val(id);
-        $('#textNome').val(cliente.nome);
-        $('#textTelefone').val(cliente.tel);
-        $('#textEmail').val(cliente.email);
-        $('#textCpfCnpj').val(cliente.cpf_cnpj);
-        $('#boxText').text("Editar Cliente");
+        var client = JSON.parse(msg);
+        $('#clientId').val(id);
+        $('#textName').val(client.name);
+        $('#textPhone').val(client.phone);
+        $('#textEmail').val(client.email);
+        $('#textCpfCnpj').val(client.cpfCnpj);
+        $('#boxText').text("Edit Client");
         $('#addBackBtn').show();
         $('#action').val("editClient");
     });
 });
 
-$(".delClient").click(function () {
-    if (confirm("Tem certeza que deseja excluir este cliente?")) {
+$(".deleteClient").click(function () {
+    if (confirm("Are you sure you want to delete this client?")) {
         var id = $(this).parent().parent().attr("id");
         $.ajax({
             method: "POST",
             url: "FrontControllerServlet",
-            data: {action: "delClient", id: id}
+            data: { action: "deleteClient", id: id }
         }).done(function (msg) {
-            alert('Cliente deletado com sucesso!');
+            alert('Client deleted successfully!');
             location.reload();
         });
     }
 });
 
 /* =============================================================================
- Pedido
+ Order
  ========================================================================== */
 
 function getSelBase(id, value) {
     return '<li class="search-choice" id="' + id + '"><span>' + value + '</span><a class="search-choice-close"></a></li>';
 }
 
-$('#adcProduto').click(function () {
-    var qtde = parseInt($("#textQtde").val());
-    var idProd = $("#cmbProd option:selected").val();
-    var prodName = $("#cmbProd option:selected").text();
-    var prodText = prodName + " x " + qtde;
-    var totalProd = $("#cmbProd option:selected").attr("preco") * qtde;
-    var newId = idProd + "-" + qtde;
-    var estoque = $("#action").val() == "editOrder" ? $("#cmbProd option:selected").attr("qtdeDisp") : $("#cmbProd option:selected").attr("qtde");
+$('#addProduct').click(function () {
+    var quantity = parseInt($("#textQuantity").val());
+    var productId = $("#cmbProd option:selected").val();
+    var productName = $("#cmbProd option:selected").text();
+    var productText = productName + " x " + quantity;
+    var totalProduct = $("#cmbProd option:selected").attr("price") * quantity;
+    var newId = productId + "-" + quantity;
+    var stock = $("#action").val() == "editOrder" ? $("#cmbProd option:selected").attr("availableQuantity") : $("#cmbProd option:selected").attr("quantity");
     var exists = null;
-    var qtdeAnt = 0;
+    var prevQuantity = 0;
     $(".search-choice").each(function () {
-        if ($(this).attr("id").split("-")[0] == idProd) {
+        if ($(this).attr("id").split("-")[0] == productId) {
             exists = $(this);
-            qtdeAnt = parseInt($(this).attr("id").split("-")[1]);
+            prevQuantity = parseInt($(this).attr("id").split("-")[1]);
         }
     });
-    if (qtdeAnt + qtde > estoque) {
-        alert("Só existem " + estoque + " unidades desse produto em estoque!");
+    if (prevQuantity + quantity > stock) {
+        alert("Only " + stock + " units of this product are available in stock!");
     } else if (exists != null) {
-        $(exists).attr("id", idProd + "-" + (qtdeAnt + qtde));
-        $(exists).children("span").text(prodName + " x " + (qtdeAnt + qtde));
-        $("#txtValParcial").val(parseFloat($("#txtValParcial").val()) + totalProd);
+        $(exists).attr("id", productId + "-" + (prevQuantity + quantity));
+        $(exists).children("span").text(productName + " x " + (prevQuantity + quantity));
+        $("#txtPartialValue").val(parseFloat($("#txtPartialValue").val()) + totalProduct);
     } else {
-        $("#txtValParcial").val(parseFloat($("#txtValParcial").val()) + totalProd);
-        $(".chzn-choices").append(getSelBase(newId, prodText));
+        $("#txtPartialValue").val(parseFloat($("#txtPartialValue").val()) + totalProduct);
+        $(".chzn-choices").append(getSelBase(newId, productText));
     }
 });
 
 $(".search-choice-close").live("click", function () {
     var id = $(this).parent().attr("id").split("-")[0];
-    var qtde = $(this).parent().attr("id").split("-")[1];
-    var preco = $("#cmbProd option[value='" + id + "']").attr("preco");
-    $("#txtValParcial").val($("#txtValParcial").val() - (qtde * preco));
+    var quantity = $(this).parent().attr("id").split("-")[1];
+    var price = $("#cmbProd option[value='" + id + "']").attr("price");
+    $("#txtPartialValue").val($("#txtPartialValue").val() - (quantity * price));
     $(this).parent().remove();
 });
 
 $("#order-form").validate({
     submitHandler: function () {
-        $("#itens").val("");
+        $("#items").val("");
         $(".chzn-choices li").each(function () {
-            $("#itens").val($("#itens").val() + $(this).attr("id") + "_");
+            $("#items").val($("#items").val() + $(this).attr("id") + "_");
         });
-        $("#itens").val($("#itens").val().substr(0, $("#itens").val().length - 1));
+        $("#items").val($("#items").val().substr(0, $("#items").val().length - 1));
         $.ajax({
             method: "POST",
             url: "FrontControllerServlet",
             data: $("#order-form").serialize()
         }).done(function (msg) {
-            alert("Pedido salvo com sucesso!");
+            alert("Order saved successfully!");
             location.reload();
         });
     }
@@ -252,47 +252,47 @@ $(".editOrder").click(function () {
     $.ajax({
         method: "POST",
         url: "FrontControllerServlet",
-        data: {action: "buscaPedido", id: id}
+        data: { action: "searchOrder", id: id }
     }).done(function (msg) {
-        var pedido = JSON.parse(msg);
+        var order = JSON.parse(msg);
         $(".chzn-choices li").remove();
-        $('#boxText').text("Editar Pedido");
-        $("#idPedido").val(id);
+        $('#boxText').text("Edit Order");
+        $("#orderId").val(id);
         if ($("#action").val() == "finOrder") {
             $("#order-form fieldset:eq(1)").hide(function () {
                 $("#order-form fieldset:eq(0)").show();
             });
         }
         $("#action").val("editOrder");
-        $("#cmbCli").val(pedido.cliente.id).trigger("liszt:updated");
+        $("#cmbCli").val(order.client.id).trigger("liszt:updated");
         $("#cmbProd option").each(function () {
-            $(this).attr("qtdeDisp", $(this).attr("qtde"));
+            $(this).attr("availableQuantity", $(this).attr("quantity"));
         });
-        $.each(pedido.items, function () {
-            $(".chzn-choices").append(getSelBase(this.produto.id + "-" + this.quantidade, this.produto.nome + " (" + this.produto.preco + ")" + " x " + this.quantidade));
-            var cmb = $("#cmbProd option[value='" + this.produto.id + "']");
-            $(cmb).attr("qtdeDisp", parseInt($(cmb).attr("qtde")) + parseInt(this.quantidade));
+        $.each(order.items, function () {
+            $(".chzn-choices").append(getSelBase(this.product.id + "-" + this.quantity, this.product.name + " (" + this.product.price + ")" + " x " + this.quantity));
+            var cmb = $("#cmbProd option[value='" + this.product.id + "']");
+            $(cmb).attr("availableQuantity", parseInt($(cmb).attr("quantity")) + parseInt(this.quantity));
         });
-        $("#txtValParcial").val(pedido.valTotal);
+        $("#txtPartialValue").val(order.totalValue);
         $('#addBackBtn').show();
     });
 });
 
 $(".finalOrder").click(function () {
-    $("#idPedido").val($(this).closest("section").attr("id"));
-    $("#txtValTotal").val($(this).closest("section").attr("total"));
+    $("#orderId").val($(this).closest("section").attr("id"));
+    $("#txtTotalValue").val($(this).closest("section").attr("total"));
     $("#order-form fieldset:eq(0)").hide(function () {
         $("#order-form fieldset:eq(1)").show();
-        $('#boxText').text("Finalizar Pedido");
+        $('#boxText').text("Finalize Order");
     });
     $("#action").val("finOrder");
-    $("#cmbPagto").val("").trigger("liszt:updated");
+    $("#cmbPayment").val("").trigger("liszt:updated");
 });
 
 $('#backFinal').click(function () {
     $("#order-form fieldset:eq(1)").hide(function () {
         $("#order-form fieldset:eq(0)").show();
-        $('#boxText').text("Adicionar Pedido");
+        $('#boxText').text("Add Order");
     });
     $("#action").val("addOrder");
     return false;

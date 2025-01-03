@@ -445,23 +445,23 @@ initDashboard = function () {
     $('#datatable').dataTable({
         "sPaginationType": "full_numbers",
         "oLanguage": {
-            "sProcessing": "Processando...",
-            "sLengthMenu": "_MENU_ resultados por página",
-            "sZeroRecords": "Nenhum registro encontrado",
-            "sEmptyTable": "Nenhum registro encontrado",
-            "sLoadingRecords": "Carregando...",
-            "sInfo": "Mostrando de _START_ até _END_ de _TOTAL_ registros",
-            "sInfoEmpty": "Mostrando 0 até 0 de 0 registros",
-            "sInfoFiltered": "(Filtrados de _MAX_ registros)",
+            "sProcessing": "Processing...",
+            "sLengthMenu": "_MENU_ results per page",
+            "sZeroRecords": "No records found",
+            "sEmptyTable": "No records found",
+            "sLoadingRecords": "Loading...",
+            "sInfo": "Showing _START_ to _END_ of _TOTAL_ records",
+            "sInfoEmpty": "Showing 0 to 0 of 0 records",
+            "sInfoFiltered": "(filtered from _MAX_ records)",
             "sInfoPostFix": "",
             "sInfoThousands": ".",
-            "sSearch": "Pesquisar",
+            "sSearch": "Search",
             "sUrl": "",
             "oPaginate": {
-                "sNext": "Próximo",
-                "sPrevious": "Anterior",
-                "sFirst": "Primeiro",
-                "sLast": "Último"
+                "sNext": "Next",
+                "sPrevious": "Previous",
+                "sFirst": "First",
+                "sLast": "Last"
             },
             "fnInfoCallback": null
         }
@@ -561,23 +561,23 @@ initElements = function () {
     $('#datatable').dataTable({
         "sPaginationType": "full_numbers",
         "oLanguage": {
-            "sProcessing": "Processando...",
-            "sLengthMenu": "_MENU_ resultados por página",
-            "sZeroRecords": "Nenhum registro encontrado",
-            "sEmptyTable": "Nenhum registro encontrado",
-            "sLoadingRecords": "Carregando...",
-            "sInfo": "Mostrando de _START_ até _END_ de _TOTAL_ registros",
-            "sInfoEmpty": "Mostrando 0 até 0 de 0 registros",
-            "sInfoFiltered": "(Filtrados de _MAX_ registros)",
+            "sProcessing": "Processing...",
+            "sLengthMenu": "_MENU_ results per page",
+            "sZeroRecords": "No records found",
+            "sEmptyTable": "No records found",
+            "sLoadingRecords": "Loading...",
+            "sInfo": "Showing _START_ to _END_ of _TOTAL_ records",
+            "sInfoEmpty": "Showing 0 to 0 of 0 records",
+            "sInfoFiltered": "(filtered from _MAX_ records)",
             "sInfoPostFix": "",
             "sInfoThousands": ".",
-            "sSearch": "Pesquisar",
+            "sSearch": "Search",
             "sUrl": "",
             "oPaginate": {
-                "sNext": "Próximo",
-                "sPrevious": "Anterior",
-                "sFirst": "Primeiro",
-                "sLast": "Último"
+                "sNext": "Next",
+                "sPrevious": "Previous",
+                "sFirst": "First",
+                "sLast": "Last"
             },
             "fnInfoCallback": null
         }
@@ -598,23 +598,23 @@ initData = function () {
     $('#datatable').dataTable({
         "sPaginationType": "full_numbers",
         "oLanguage": {
-            "sProcessing": "Processando...",
-            "sLengthMenu": "_MENU_ resultados por página",
-            "sZeroRecords": "Nenhum registro encontrado",
-            "sEmptyTable": "Nenhum registro encontrado",
-            "sLoadingRecords": "Carregando...",
-            "sInfo": "Mostrando de _START_ até _END_ de _TOTAL_ registros",
-            "sInfoEmpty": "Mostrando 0 até 0 de 0 registros",
-            "sInfoFiltered": "(Filtrados de _MAX_ registros)",
+            "sProcessing": "Processing...",
+            "sLengthMenu": "_MENU_ results per page",
+            "sZeroRecords": "No records found",
+            "sEmptyTable": "No records found",
+            "sLoadingRecords": "Loading...",
+            "sInfo": "Showing _START_ to _END_ of _TOTAL_ records",
+            "sInfoEmpty": "Showing 0 to 0 of 0 records",
+            "sInfoFiltered": "(filtered from _MAX_ records)",
             "sInfoPostFix": "",
             "sInfoThousands": ".",
-            "sSearch": "Pesquisar",
+            "sSearch": "Search",
             "sUrl": "",
             "oPaginate": {
-                "sNext": "Próximo",
-                "sPrevious": "Anterior",
-                "sFirst": "Primeiro",
-                "sLast": "Último"
+                "sNext": "Next",
+                "sPrevious": "Previous",
+                "sFirst": "First",
+                "sLast": "Last"
             },
             "fnInfoCallback": null
         }

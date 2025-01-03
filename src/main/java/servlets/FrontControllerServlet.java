@@ -1,25 +1,25 @@
 package servlets;
 
-import controle.AddClientController;
-import controle.AddOrderController;
-import controle.AddProductController;
-import controle.ControllerInterface;
-import controle.DelClientController;
-import controle.DelProductController;
-import controle.EditClientController;
-import controle.EditOrderController;
-import controle.EditProductController;
-import controle.FinalOrderController;
-import controle.ListarClientesController;
-import controle.ListarPedidosController;
-import controle.ListarProdutosController;
-import controle.LoginController;
-import controle.LogoutController;
-import controle.NotFoundController;
-import controle.RedirController;
-import controle.SearchClientController;
-import controle.SearchOrderController;
-import controle.SearchProductController;
+import controller.AddCustomerController;
+import controller.AddOrderController;
+import controller.AddProductController;
+import controller.ControllerInterface;
+import controller.DelCustomerController;
+import controller.DelProductController;
+import controller.EditCustomerController;
+import controller.EditOrderController;
+import controller.EditProductController;
+import controller.FinalOrderController;
+import controller.ListCustomersController;
+import controller.ListOrdersController;
+import controller.ListProductsController;
+import controller.LoginController;
+import controller.LogoutController;
+import controller.NotFoundController;
+import controller.RedirectController;
+import controller.SearchCustomerController;
+import controller.SearchOrderController;
+import controller.SearchProductController;
 import java.io.IOException;
 import java.io.PrintWriter;
 import javax.servlet.RequestDispatcher;
@@ -44,85 +44,85 @@ public class FrontControllerServlet extends HttpServlet {
      * @throws IOException if an I/O error occurs
      */
     protected void processRequest(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-        ControllerInterface controle;
+        ControllerInterface controller;
         HttpSession session = request.getSession(true);
         String action = request.getParameter("action") == null ? "" : request.getParameter("action");
 
         if (!action.equals("login") && !SessionUtils.logged(session)) {
-            controle = new RedirController();
+            controller = new RedirectController();
         } else {
             switch (action) {
                 case "login":
-                    controle = new LoginController();
+                    controller = new LoginController();
                     break;
                 case "logout":
-                    controle = new LogoutController();
+                    controller = new LogoutController();
                     break;
                 case "orders":
-                    controle = new ListarPedidosController();
+                    controller = new ListOrdersController();
                     break;
                 case "products":
-                    controle = new ListarProdutosController();
+                    controller = new ListProductsController();
                     break;
                 case "addProduct":
-                    controle = new AddProductController();
+                    controller = new AddProductController();
                     break;
-                case "buscaProduto":
-                    controle = new SearchProductController();
+                case "searchProduct":
+                    controller = new SearchProductController();
                     break;
                 case "editProduct":
-                    controle = new EditProductController();
+                    controller = new EditProductController();
                     break;
-                case "delProduct":
-                    controle = new DelProductController();
+                case "deleteProduct":
+                    controller = new DelProductController();
                     break;
-                case "clients":
-                    controle = new ListarClientesController();
+                case "Customers":
+                    controller = new ListCustomersController();
                     break;
-                case "addClient":
-                    controle = new AddClientController();
+                case "addCustomer":
+                    controller = new AddCustomerController();
                     break;
-                case "buscaCliente":
-                    controle = new SearchClientController();
+                case "searchCustomer":
+                    controller = new SearchCustomerController();
                     break;
-                case "editClient":
-                    controle = new EditClientController();
+                case "editCustomer":
+                    controller = new EditCustomerController();
                     break;
-                case "delClient":
-                    controle = new DelClientController();
+                case "deleteCustomer":
+                    controller = new DelCustomerController();
                     break;
                 case "addOrder":
-                    controle = new AddOrderController();
+                    controller = new AddOrderController();
                     break;
-                case "finOrder":
-                    controle = new FinalOrderController();
+                case "finalizeOrder":
+                    controller = new FinalOrderController();
                     break;
-                case "buscaPedido":
-                    controle = new SearchOrderController();
+                case "searchOrder":
+                    controller = new SearchOrderController();
                     break;
                 case "editOrder":
-                    controle = new EditOrderController();
+                    controller = new EditOrderController();
                     break;
                 default:
-                    controle = new NotFoundController();
+                    controller = new NotFoundController();
             }
         }
-        // inicialização
-        controle.init(request);
+        // initialization
+        controller.init(request);
 
-        // execução
-        controle.execute();
+        // execution
+        controller.execute();
 
-        // encaminhamento ou redirecionamento para uma página
-        if (controle.getReturnType() == ControllerInterface.ReturnType.FORWARD) {
+        // forwarding or redirecting to a page
+        if (controller.getReturnType() == ControllerInterface.ReturnType.FORWARD) {
             RequestDispatcher rd;
-            rd = request.getRequestDispatcher(controle.getReturnPage());
+            rd = request.getRequestDispatcher(controller.getReturnPage());
             rd.forward(request, response);
-        } else if (controle.getReturnType() == ControllerInterface.ReturnType.REDIRECT) {
-            response.sendRedirect(controle.getReturnPage());
-        } else if (controle.getReturnType() == ControllerInterface.ReturnType.PRINT) {
+        } else if (controller.getReturnType() == ControllerInterface.ReturnType.REDIRECT) {
+            response.sendRedirect(controller.getReturnPage());
+        } else if (controller.getReturnType() == ControllerInterface.ReturnType.PRINT) {
             PrintWriter out = response.getWriter();
-            out.print(controle.getReturnPage());
+            out.print(controller.getReturnPage());
             out.close();
         }
     }
@@ -146,7 +146,7 @@ public class FrontControllerServlet extends HttpServlet {
      * Handles the HTTP <code>POST</code> method.
      *
      * @param request servlet request
-     * @param response servlet response
+     * @param response Servlet response
      * @throws ServletException if a servlet-specific error occurs
      * @throws IOException if an I/O error occurs
      */

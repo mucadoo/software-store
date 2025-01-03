@@ -1,24 +1,24 @@
 package app;
 
-import entidades.Estoque;
-import entidades.Produto;
+import entities.Stock;
+import entities.Product;
 import java.math.BigDecimal;
-import persistencia.Conexao;
-import persistencia.ProdutoDao;
+import persistence.Connection;
+import persistence.ProductDao;
 
 public class Tests {
 
-    private static final Conexao CONEXAO = new Conexao("localhost", 1527, "SW_STORE", "adm", "adm");
+    private static final Connection CONNECTION = new Connection("localhost", 1527, "SW_STORE", "admin", "admin");
 
     public static void main(String[] args) {
-        inserirProduto();
+        insertProduct();
     }
 
-    public static void inserirProduto() {
-        Produto p = new Produto(null, "Samucão", "Meu deuzício", new BigDecimal("50"), new Estoque(5, null));
-        ProdutoDao pDao = new ProdutoDao(CONEXAO);
-        pDao.inserir(p);
-        for (Produto prod : pDao.listar()) {
+    public static void insertProduct() {
+        Product p = new Product(null, "Samucão", "My little god", new BigDecimal("50"), new Stock(5, null));
+        ProductDao pDao = new ProductDao(CONNECTION);
+        pDao.insert(p);
+        for (Product prod : pDao.list()) {
             System.out.println(prod.toJson());
         }
     }

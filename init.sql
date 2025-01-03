@@ -1,66 +1,86 @@
-CREATE TABLE CLIENTE (
-    id_cliente BIGINT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
-    nome VARCHAR(255) NOT NULL,
-    telefone VARCHAR(20) NOT NULL, 
-    email VARCHAR(255),
-    cpf_cnpj VARCHAR(20) NOT NULL    
+CREATE TABLE CUSTOMER
+(
+    customer_id BIGINT       NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
+    name        VARCHAR(255) NOT NULL,
+    phone       VARCHAR(20)  NOT NULL,
+    email       VARCHAR(255),
+    tax_id      VARCHAR(20)  NOT NULL
 );
 
-CREATE TABLE USUARIO (
-    id_usuario BIGINT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
-    nome VARCHAR(255) NOT NULL,
-    email VARCHAR(255) NOT NULL,
-    login VARCHAR(255) NOT NULL,
-    senha VARCHAR(255) NOT NULL
+CREATE TABLE USER
+(
+    user_id  BIGINT       NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
+    name     VARCHAR(255) NOT NULL,
+    email    VARCHAR(255) NOT NULL,
+    username VARCHAR(255) NOT NULL,
+    password VARCHAR(255) NOT NULL
 );
 
-CREATE TABLE PRODUTO (
-    id_produto BIGINT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
-    nome VARCHAR(255) NOT NULL,
-    descricao VARCHAR(255),
-    preco DECIMAL(5,2) NOT NULL
+CREATE TABLE PRODUCT
+(
+    product_id  BIGINT        NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
+    name        VARCHAR(255)  NOT NULL,
+    description VARCHAR(255),
+    price       DECIMAL(5, 2) NOT NULL
 );
 
-CREATE TABLE FORMA_PAGAMENTO (
-    id_forma_pagamento BIGINT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
-    nome VARCHAR(255)
+CREATE TABLE PAYMENT_METHOD
+(
+    payment_method_id BIGINT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
+    name              VARCHAR(255)
 );
 
-CREATE TABLE PEDIDO (
-    id_pedido BIGINT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
-    id_cliente BIGINT NOT NULL,
-    FOREIGN KEY (id_cliente) REFERENCES CLIENTE(id_cliente),
-    data_realizado TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    id_forma_pagamento BIGINT,
-    FOREIGN KEY (id_forma_pagamento) REFERENCES FORMA_PAGAMENTO(id_forma_pagamento),
-    data_retirado TIMESTAMP,
-    ativo BOOLEAN DEFAULT TRUE
+CREATE TABLE ORDER
+(
+    order_id          BIGINT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
+    customer_id       BIGINT NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES CUSTOMER (customer_id),
+    order_date        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    payment_method_id BIGINT,
+    FOREIGN KEY (payment_method_id) REFERENCES PAYMENT_METHOD (payment_method_id),
+    pick_up_date      TIMESTAMP,
+    active            BOOLEAN   DEFAULT TRUE
 );
 
-CREATE TABLE ITEM_PEDIDO (
-    id_pedido BIGINT NOT NULL,   
-    id_produto BIGINT NOT NULL,
-    FOREIGN KEY (id_pedido) REFERENCES PEDIDO(id_pedido),
-    FOREIGN KEY (id_produto) REFERENCES PRODUTO(id_produto),
-    quantidade INT
+CREATE TABLE ORDER_ITEM
+(
+    order_id   BIGINT NOT NULL,
+    product_id BIGINT NOT NULL,
+    FOREIGN KEY (order_id) REFERENCES ORDER (order_id),
+    FOREIGN KEY (product_id) REFERENCES PRODUCT (product_id),
+    quantity   INT
 );
 
-CREATE TABLE ESTOQUE (
-    id_produto BIGINT NOT NULL,
-    quantidade INT,
-    FOREIGN KEY(id_produto) REFERENCES PRODUTO(id_produto)
+CREATE TABLE STOCK
+(
+    product_id BIGINT NOT NULL,
+    quantity   INT,
+    FOREIGN KEY (product_id) REFERENCES PRODUCT (product_id)
 );
 
-INSERT INTO USUARIO (nome, email, login, senha) VALUES ('Samuel Giordano', 'samuelgiordano@live.com', 'giordano', '7268');
-INSERT INTO USUARIO (nome, email, login, senha) VALUES ('Joao', 'joao@live.com', 'joao', '1234');
-INSERT INTO CLIENTE (nome, telefone, email, cpf_cnpj) VALUES('Joca Boboca', '9999-9999', 'jocaboboca@ocas.com', '12345678905');
-INSERT INTO CLIENTE (nome, telefone, email, cpf_cnpj) VALUES('Maria Bobinha', '9999-9999', 'mariabobinha@inha.com', '12345678905');
-INSERT INTO PRODUTO (nome, descricao, preco) VALUES('Windows 8', 'Sistema Operacional da Microsoft', 100.00);
-INSERT INTO ESTOQUE (id_produto, quantidade) VALUES((SELECT MAX(id_produto) FROM produto), 4);
-INSERT INTO PRODUTO (nome, descricao, preco) VALUES('Office 2016', 'Pacote de utilitários da Microsoft', 60.00);
-INSERT INTO ESTOQUE (id_produto, quantidade) VALUES((SELECT MAX(id_produto) FROM produto), 3);
-INSERT INTO PRODUTO (nome, descricao, preco) VALUES('Acrobat DC', 'Editor e visualizador de PDF da Adobe', 80.00);
-INSERT INTO ESTOQUE (id_produto, quantidade) VALUES((SELECT MAX(id_produto) FROM produto), 2);
-INSERT INTO FORMA_PAGAMENTO (nome) VALUES ('Dinheiro');
-INSERT INTO FORMA_PAGAMENTO (nome) VALUES ('Cartão');
-INSERT INTO FORMA_PAGAMENTO (nome) VALUES ('Cheque');
+INSERT INTO USER (name, email, username, password)
+VALUES ('Samuel Giordano', 'samuelgiordano@live.com', 'giordano', '7268');
+INSERT INTO USER (name, email, username, password)
+VALUES ('John', 'john@live.com', 'john', '1234');
+INSERT INTO CUSTOMER (name, phone, email, tax_id)
+VALUES ('Joca Boboca', '9999-9999', 'jocaboboca@ocas.com', '12345678905');
+INSERT INTO CUSTOMER (name, phone, email, tax_id)
+VALUES ('Maria Bobinha', '9999-9999', 'mariabobinha@inha.com', '12345678905');
+INSERT INTO PRODUCT (name, description, price)
+VALUES ('Windows 8', 'Microsoft Operating System', 100.00);
+INSERT INTO STOCK (product_id, quantity)
+VALUES ((SELECT MAX(product_id) FROM PRODUCT), 4);
+INSERT INTO PRODUCT (name, description, price)
+VALUES ('Office 2016', 'Microsoft Utility Pack', 60.00);
+INSERT INTO STOCK (product_id, quantity)
+VALUES ((SELECT MAX(product_id) FROM PRODUCT), 3);
+INSERT INTO PRODUCT (name, description, price)
+VALUES ('Acrobat DC', 'Adobe PDF Editor and Viewer', 80.00);
+INSERT INTO STOCK (product_id, quantity)
+VALUES ((SELECT MAX(product_id) FROM PRODUCT), 2);
+INSERT INTO PAYMENT_METHOD (name)
+VALUES ('Cash');
+INSERT INTO PAYMENT_METHOD (name)
+VALUES ('Card');
+INSERT INTO PAYMENT_METHOD (name)
+VALUES ('Check');
