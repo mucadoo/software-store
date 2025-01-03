@@ -27,7 +27,7 @@ public class ProductDao implements ProductDaoInterface {
         try {
             this.connection = connection;
             String sql;
-            sql = "select a.product_id, name, description, price, b.quantity, b.quantity - CASE WHEN (select sum(quantity) from order_item c join orders d on c.order_id = d.order_id where d.active = true and d.pickup_date is null and c.product_id = a.product_id group by c.product_id) is null THEN 0 ELSE (select sum(quantity) from order_item c join orders d on c.order_id = d.order_id where d.active = true and d.pickup_date is null and c.product_id = a.product_id group by c.product_id) END as available_quantity from product a join stock b on a.product_id = b.product_id";
+            sql = "select a.product_id, name, description, price, b.quantity, b.quantity - CASE WHEN (select sum(quantity) from order_item c join \"ORDER\" d on c.order_id = d.order_id where d.active = true and d.pickup_date is null and c.product_id = a.product_id group by c.product_id) is null THEN 0 ELSE (select sum(quantity) from order_item c join \"ORDER\" d on c.order_id = d.order_id where d.active = true and d.pickup_date is null and c.product_id = a.product_id group by c.product_id) END as available_quantity from product a join stock b on a.product_id = b.product_id";
             listStatement = connection.getConnection().prepareStatement(sql);
             sql = "select a.product_id, name, description, price, quantity from product a join stock b on a.product_id = b.product_id where a.product_id=?";
             searchStatement = connection.getConnection().prepareStatement(sql);

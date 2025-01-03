@@ -4,7 +4,7 @@
         <ul>
             <li><a href="FrontControllerServlet?action=orders" class="shopping-16">Orders</a></li>
             <li class="active"><a href="" class="widgets-16">Products</a></li>
-            <li><a href="FrontControllerServlet?action=clients" class="profile-16">Clients</a></li>
+            <li><a href="FrontControllerServlet?action=customers" class="profile-16">Customers</a></li>
         </ul>
         <div class="clearfix"></div>
     </div>

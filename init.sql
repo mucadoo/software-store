@@ -7,7 +7,7 @@ CREATE TABLE CUSTOMER
     tax_id      VARCHAR(20)  NOT NULL
 );
 
-CREATE TABLE USER
+CREATE TABLE "USER"
 (
     user_id  BIGINT       NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
     name     VARCHAR(255) NOT NULL,
@@ -30,25 +30,25 @@ CREATE TABLE PAYMENT_METHOD
     name              VARCHAR(255)
 );
 
-CREATE TABLE ORDER
+CREATE TABLE "ORDER"
 (
     order_id          BIGINT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY (START WITH 1, INCREMENT BY 1),
     customer_id       BIGINT NOT NULL,
-    FOREIGN KEY (customer_id) REFERENCES CUSTOMER (customer_id),
     order_date        TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     payment_method_id BIGINT,
-    FOREIGN KEY (payment_method_id) REFERENCES PAYMENT_METHOD (payment_method_id),
-    pick_up_date      TIMESTAMP,
-    active            BOOLEAN   DEFAULT TRUE
+    pickup_date      TIMESTAMP,
+    active            BOOLEAN   DEFAULT TRUE,
+    FOREIGN KEY (customer_id) REFERENCES "CUSTOMER" (customer_id),
+    FOREIGN KEY (payment_method_id) REFERENCES "PAYMENT_METHOD" (payment_method_id)
 );
 
 CREATE TABLE ORDER_ITEM
 (
     order_id   BIGINT NOT NULL,
     product_id BIGINT NOT NULL,
-    FOREIGN KEY (order_id) REFERENCES ORDER (order_id),
-    FOREIGN KEY (product_id) REFERENCES PRODUCT (product_id),
-    quantity   INT
+    quantity   INT,
+    FOREIGN KEY (order_id) REFERENCES "ORDER" (order_id),
+    FOREIGN KEY (product_id) REFERENCES PRODUCT (product_id)
 );
 
 CREATE TABLE STOCK
@@ -58,9 +58,9 @@ CREATE TABLE STOCK
     FOREIGN KEY (product_id) REFERENCES PRODUCT (product_id)
 );
 
-INSERT INTO USER (name, email, username, password)
+INSERT INTO "USER" (name, email, username, password)
 VALUES ('Samuel Giordano', 'samuelgiordano@live.com', 'giordano', '7268');
-INSERT INTO USER (name, email, username, password)
+INSERT INTO "USER" (name, email, username, password)
 VALUES ('John', 'john@live.com', 'john', '1234');
 INSERT INTO CUSTOMER (name, phone, email, tax_id)
 VALUES ('Joca Boboca', '9999-9999', 'jocaboboca@ocas.com', '12345678905');

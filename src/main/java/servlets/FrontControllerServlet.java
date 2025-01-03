@@ -76,7 +76,7 @@ public class FrontControllerServlet extends HttpServlet {
                 case "deleteProduct":
                     controller = new DelProductController();
                     break;
-                case "Customers":
+                case "customers":
                     controller = new ListCustomersController();
                     break;
                 case "addCustomer":

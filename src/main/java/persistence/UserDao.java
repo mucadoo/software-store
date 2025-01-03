@@ -16,7 +16,7 @@ public class UserDao implements UserDaoInterface {
         try {
             this.connection = connection;
             String sql;
-            sql = "select * from user where (username=? or email=?) and password=?";
+            sql = "select * from \"USER\" where (username=? or email=?) and password=?";
             loginStatement = connection.getConnection().prepareStatement(sql);
         } catch (SQLException ex) {
             Logger.getLogger(UserDao.class.getName()).log(Level.SEVERE, null, ex);

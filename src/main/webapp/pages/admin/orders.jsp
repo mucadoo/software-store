@@ -4,7 +4,7 @@
         <ul>
             <li class=active><a class=shopping-16 href="">Orders</a>
             <li><a class=widgets-16 href="FrontControllerServlet?action=products">Products</a>
-            <li><a class=profile-16 href="FrontControllerServlet?action=clients">Clients</a>
+            <li><a class=profile-16 href="FrontControllerServlet?action=customers">Customers</a>
         </ul>
         <div class=clearfix></div>
     </div>
@@ -15,33 +15,33 @@
                     <div class=box-head><span class=forms-16></span>
                         <h3 id=boxText>Add Order</h3><a class=collapsable href=""></a></div>
                     <div class="box-content no-padding">
-                        <form action="" class=i-validate id=order-form method="">
+                        <form action="" class=i-validate id=order-form method>
                             <fieldset>
                                 <section>
-                                    <div class=section-left-s><label for=select>Client</label></div>
+                                    <div class=section-left-s><label for="select">Client</label></div>
                                     <div class=section-right>
                                         <div class=section-input><select class="i-select required"
-                                                                         data-placeholder="choose a client..." id=cmbCli
-                                                                         name=cmbCli tabindex=1>
+                                                                         data-placeholder="choose a client..." id="cmbCli"
+                                                                         name="cmbCli" tabindex="1">
                                             <option value=""></option>
-                                            <c:foreach items= ${clientList} var=c>
-                                            <option value=${c.clientId}>${c.cpfCnpj} (${c.name})</option>
-                                            </c:foreach></select></div>
-                                    </div>
-                                    <div class=clearfix></div>
+                                            <c:forEach var="c" items="${clientList}">
+                                                <option value="${c.clientId}">${c.taxId} (${c.name})</option>
+                                            </c:forEach></select></div>
+                                        </div>
+                                    <div class="clearfix"></div>
                                 </section>
                                 <section>
-                                    <div class=section-left-s><label for=select>Product</label></div>
+                                    <div class=section-left-s><label for="select">Product</label></div>
                                     <div class=section-right>
                                         <div class=section-input><select class=i-select
                                                                          data-placeholder="choose a product..."
                                                                          id=cmbProd name=cmbProd tabindex=1>
                                             <option value=""></option>
-                                            <c:foreach items= ${productList} var=p>
-                                            <option value=${p.productId} price=${p.price}
-                                                    quantity=${p.stock.availableQuantity}>${p.name} (${p.price})
-                                            </option>
-                                            </c:foreach></select></div>
+                                            <c:forEach var="p" items="${listaProd}">
+                                                <option value="${p.productId}" price="${p.price}"
+                                                        quantity="${p.stock.availableQuantity}">${p.name} (${p.price})
+                                                </option>
+                                            </c:forEach></select></div>
                                     </div>
                                     <div class=section-left-s><label for=textQtde>Qty.</label></div>
                                     <div class=section-right>
@@ -51,7 +51,7 @@
                                     <div class=clearfix></div>
                                 </section>
                                 <section>
-                                    <div class=section-left-s><label for=select>Chosen Items</label></div>
+                                    <div class=section-left-s><label for="select">Chosen Items</label></div>
                                     <div class=section-right>
                                         <div class=section-input>
                                             <div class="chzn-container chzn-container-multi" style=width:360px>
@@ -75,15 +75,16 @@
                             </fieldset>
                             <fieldset style=display:none>
                                 <section>
-                                    <div class=section-left-s><label for=select>Payment Method</label></div>
+                                    <div class=section-left-s><label for="select">Payment Method</label></div>
                                     <div class=section-right>
                                         <div class=section-input><select class=i-select
                                                                          data-placeholder="choose a payment method..."
                                                                          id=cmbPayment name=cmbPayment tabindex=1>
                                             <option value=""></option>
-                                            <c:foreach items= ${paymentMethodList} var=p>
-                                            <option value=${p.paymentMethodId}>${p.name}</option>
-                                            </c:foreach></select></div>
+                                            <c:forEach var="p" items="${paymentMethodList}">
+                                                <option value="${p.paymentMethodId}">${p.name}</option>
+                                            </c:forEach>
+                                            </select></div>
                                     </div>
                                     <div class=clearfix></div>
                                 </section>
@@ -107,21 +108,21 @@
                         <div class=box-head><span class=shopping-16></span>
                             <h3>Pending Orders</h3><a class=collapsable href=""></a></div>
                         <div class="box-content no-padding">
-                            <fieldset><c:foreach items= ${pendingOrderList} var=o>
-                                <section class=orders id=${o.orderId} total=${o.totalValue}><span class=h><a
-                                        class=finishOrder>Finish</a></span> <span class=h><a
-                                        class=editOrder>Edit</a></span><h4>Order nr. ${o.orderId}</h4>
-                                    <div class=left>
-                                        <div class=orders-icon></div>
+                            <fieldset><c:forEach items="${pendingOrderList}" var="o">
+                                <section class="orders" id="${o.orderId}" total="${o.totalValue}"><span class="h"><a
+                                        class="finishOrder">Finish</a></span> <span class="h"><a
+                                        class="editOrder">Edit</a></span><h4>Order nr. ${o.orderId}</h4>
+                                    <div class="left">
+                                        <div class="orders-icon"></div>
                                     </div>
-                                    <div class=data-container>
-                                        <div class=data>Value <span class=state>${o.totalValue}</span></div>
-                                        <div class=data>Client: <b>${o.client.name}</b> <span
-                                                class=contact>${o.client.email}</span></div>
+                                    <div class="data-container">
+                                        <div class="data">Value <span class="state">${o.totalValue}</span></div>
+                                        <div class="data">Client: <b>${o.client.name}</b> <span
+                                                class="contact">${o.client.email}</span></div>
                                     </div>
-                                    <div class=clearfix></div>
+                                    <div class="clearfix"></div>
                                 </section>
-                                </c:foreach></fieldset>
+                                </c:forEach></fieldset>
                         </div>
                     </div>
                 </div>
@@ -130,20 +131,20 @@
                         <div class=box-head><span class=shopping-16></span>
                             <h3>Completed Orders</h3><a class=collapsable href=""></a></div>
                         <div class="box-content no-padding">
-                            <fieldset><c:foreach items= ${completedOrderList} var=o>
-                                <section class=orders id=${o.orderId} total=${o.totalValue}><h4>Order
+                            <fieldset><c:forEach items="${completedOrderList}" var="o">
+                                <section class="orders" id="${o.orderId}" total="${o.totalValue}"><h4>Order
                                     nr. ${o.orderId}</h4>
-                                    <div class=left>
-                                        <div class=orders-icon></div>
+                                    <div class="left">
+                                        <div class="orders-icon"></div>
                                     </div>
-                                    <div class=data-container>
-                                        <div class=data>Value <span class=state>${o.totalValue}</span></div>
-                                        <div class=data>Client: <b>${o.client.name}</b> <span
-                                                class=contact>${o.client.email}</span></div>
+                                    <div class="data-container">
+                                        <div class="data">Value <span class="state">${o.totalValue}</span></div>
+                                        <div class="data">Client: <b>${o.client.name}</b> <span
+                                                class="contact">${o.client.email}</span></div>
                                     </div>
-                                    <div class=clearfix></div>
+                                    <div class="clearfix"></div>
                                 </section>
-                                </c:foreach></fieldset>
+                                </c:forEach></fieldset>
                         </div>
                     </div>
                 </div>

@@ -31,7 +31,7 @@ public class PaymentMethodDao implements PaymentMethodDaoInterface {
         try {
             ResultSet result = listStatement.executeQuery();
             while (result.next()) {
-                long id = result.getLong("id_payment_method");
+                long id = result.getLong("payment_method_id");
                 String name = result.getString("name");
                 PaymentMethod paymentMethod = new PaymentMethod(id, name);
                 paymentMethods.add(paymentMethod);

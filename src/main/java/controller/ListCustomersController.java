@@ -28,7 +28,7 @@ public class ListCustomersController implements ControllerInterface {
             ConnectionInterface connection = SessionUtils.getConnection(session);
             CustomerDao dao = SessionUtils.getCustomerDao(connection, session);
             List<Customer> customerList = dao.list();
-            request.setAttribute("page", "clients");
+            request.setAttribute("page", "customers");
             request.setAttribute("context", "admin");
             request.setAttribute("customerList", customerList);
         } catch (Exception ex) {

@@ -6,6 +6,7 @@ import entities.PaymentMethod;
 import entities.OrderItem;
 import entities.Order;
 import entities.Product;
+
 import java.math.BigDecimal;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -30,26 +31,26 @@ public class OrderDao implements OrderDaoInterface {
     private PreparedStatement deleteItems;
     private PreparedStatement updateStock;
 
-    public OrderDao(ConnectionInterface connection)  {
+    public OrderDao(ConnectionInterface connection) {
         try {
             String sql;
-            sql = "insert into orders (customer_id) values (?)";
+            sql = "insert into \"ORDER\" (customer_id) values (?)";
             insertStatement = connection.getConnection().prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            sql = "update orders set customer_id = ? where order_id = ?";
+            sql = "update \"ORDER\" set customer_id = ? where order_id = ?";
             updateStatement = connection.getConnection().prepareStatement(sql);
             sql = "delete from order_item where order_id = ?";
             deleteItems = connection.getConnection().prepareStatement(sql);
             sql = "insert into order_item values (?,?,?)";
             insertItemStatement = connection.getConnection().prepareStatement(sql);
-            sql = "select a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id, SUM(quantity * price) as total from orders a join customer b on a.customer_id = b.customer_id join order_item c on a.order_id = c.order_id join product d on c.product_id = d.product_id where pickup_date is null group by a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id";
+            sql = "select a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id, SUM(quantity * price) as total from \"ORDER\" a join customer b on a.customer_id = b.customer_id join order_item c on a.order_id = c.order_id join product d on c.product_id = d.product_id where pickup_date is null group by a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id";
             listPendingStatement = connection.getConnection().prepareStatement(sql);
-            sql = "select a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id, SUM(quantity * price) as total from orders a join customer b on a.customer_id = b.customer_id join order_item c on a.order_id = c.order_id join product d on c.product_id = d.product_id where pickup_date is not null group by a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id";
+            sql = "select a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id, SUM(quantity * price) as total from \"ORDER\" a join customer b on a.customer_id = b.customer_id join order_item c on a.order_id = c.order_id join product d on c.product_id = d.product_id where pickup_date is not null group by a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id";
             listCompletedStatement = connection.getConnection().prepareStatement(sql);
-            sql = "select a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id, SUM(quantity * price) as total from orders a join customer b on a.customer_id = b.customer_id join order_item c on a.order_id = c.order_id join product d on c.product_id = d.product_id where a.order_id = ? group by a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id";
+            sql = "select a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id, SUM(quantity * price) as total from \"ORDER\" a join customer b on a.customer_id = b.customer_id join order_item c on a.order_id = c.order_id join product d on c.product_id = d.product_id where a.order_id = ? group by a.order_id, order_date, pickup_date, a.customer_id, b.name, phone, email, tax_id";
             searchStatement = connection.getConnection().prepareStatement(sql);
             sql = "select a.product_id, b.name, a.quantity, b.price from order_item a join product b on a.product_id = b.product_id where a.order_id = ?";
             searchItems = connection.getConnection().prepareStatement(sql);
-            sql = "update orders set payment_method_id = ?, pickup_date = current_timestamp where order_id = ?";
+            sql = "update \"ORDER\" set payment_method_id = ?, pickup_date = current_timestamp where order_id = ?";
             updateCompletedStatement = connection.getConnection().prepareStatement(sql);
             sql = "update stock set quantity = quantity - (select quantity from order_item where product_id = stock.product_id and order_id = ?) where product_id in(select product_id from order_item where order_id = ?)";
             updateStock = connection.getConnection().prepareStatement(sql);
@@ -59,7 +60,7 @@ public class OrderDao implements OrderDaoInterface {
     }
 
     @Override
-    public void insert(Order order)  {
+    public void insert(Order order) {
         try {
             insertStatement.setLong(1, order.getCustomer().getCustomerId());
             insertStatement.executeUpdate();
@@ -78,7 +79,7 @@ public class OrderDao implements OrderDaoInterface {
     }
 
     @Override
-    public List<Order> listPending()  {
+    public List<Order> listPending() {
         List<Order> orders = new ArrayList<>();
         try {
             ResultSet result = listPendingStatement.executeQuery();
@@ -98,7 +99,7 @@ public class OrderDao implements OrderDaoInterface {
     }
 
     @Override
-    public void updateCompleted(Order order)  {
+    public void updateCompleted(Order order) {
         try {
             updateCompletedStatement.setLong(1, order.getPaymentMethod().getPaymentMethodId());
             updateCompletedStatement.setLong(2, order.getOrderId());
@@ -112,7 +113,7 @@ public class OrderDao implements OrderDaoInterface {
     }
 
     @Override
-    public List<Order> listCompleted()  {
+    public List<Order> listCompleted() {
         List<Order> orders = new ArrayList<>();
         try {
             ResultSet result = listCompletedStatement.executeQuery();
@@ -161,7 +162,7 @@ public class OrderDao implements OrderDaoInterface {
     }
 
     @Override
-    public void update(Order order)  {
+    public void update(Order order) {
         try {
             updateStatement.setLong(1, order.getCustomer().getCustomerId());
             updateStatement.setLong(2, order.getOrderId());

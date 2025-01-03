@@ -4,7 +4,7 @@
         <ul>
             <li><a href="FrontControllerServlet?action=orders" class="shopping-16">Orders</a></li>
             <li><a href="FrontControllerServlet?action=products" class="widgets-16">Products</a></li>
-            <li class="active"><a href="" class="profile-16">Clients</a></li>
+            <li class="active"><a href="" class="profile-16">Customers</a></li>
         </ul>
         <div class="clearfix"></div>
     </div>
@@ -26,12 +26,12 @@
                             </tr>
                             </thead>
                             <tbody>
-                            <c:forEach var="c" items="${lista}">
-                                <tr id="${c.clientId}">
+                            <c:forEach var="c" items="${customerList}">
+                                <tr id="${c.customerId}">
                                     <td class="center">${c.name}</td>
                                     <td class="center">${c.phone}</td>
                                     <td class="center">${c.email}</td>
-                                    <td class="center">${c.cpfCnpj}</td>
+                                    <td class="center">${c.taxId}</td>
                                     <td class="center"><a class="editClient">Edit</a></td>
                                     <td class="center"><a class="delClient">Delete</a></td>
                                 </tr>
@@ -86,7 +86,7 @@
                                     <input type="button" style="display:none" id="addBackBtn" class="i-button no-margin" value="<--" />
                                     <input type="submit" id="" class="i-button no-margin" value="Save" />
                                 </section>
-                                <input type="hidden" name="id" id="clientId" value="">
+                                <input type="hidden" name="id" id="customerId" value="">
                                 <input type="hidden" name="action" id="action" value="addClient">
                             </fieldset>
                         </form>
